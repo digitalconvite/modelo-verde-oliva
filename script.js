@@ -105,7 +105,7 @@ document.addEventListener('DOMContentLoaded', function() {
   }
   
   // Data do Casamento: 12 de Dezembro de 2026 às 17:00
-const targetDate = new Date("December 12, 2026 00:00:00").getTime();
+const targetDate = new Date("December 12, 2027 00:00:00").getTime();
 
 function updateCountdown() {
   const now = new Date().getTime();
