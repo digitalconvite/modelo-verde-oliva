@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f4eee5">
+  <title>Casamento de Murilo &amp; Isabela</title>
+
+  <!-- Open Graph / WhatsApp -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://digitalconvite.github.io/modelo-padrao-dourado/">
+  <meta property="og:title" content="Casamento de Murilo &amp; Isabela">
+  <meta property="og:description" content="Você é nosso convidado especial! Venha celebrar esse momento conosco.">
+  <meta property="og:image" content="https://digitalconvite.github.io/modelo-padrao-dourado/imagens/previa.jpg">
+  <meta property="og:image:secure_url" content="https://digitalconvite.github.io/modelo-padrao-dourado/imagens/previa.jpg">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+
+  <!-- Twitter / Preview grande -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Casamento de Murilo &amp; Isabela">
+  <meta name="twitter:description" content="Você é nosso convidado especial! Venha celebrar esse momento conosco.">
+  <meta name="twitter:image" content="https://digitalconvite.github.io/modelo-padrao-dourado/imagens/previa.jpg">
+
+  <!-- Ícone -->
+  <link href="imagens/icon.png" rel="shortcut icon">
+  <link href="imagens/icon-192.png" rel="icon" sizes="192x192">
+  <link href="imagens/icon-180.png" rel="apple-touch-icon" sizes="180x180">
+
+  <style>
+    :root{
+      --paper:#dddeca;
+    }
+
+    *{box-sizing:border-box}
+
+    html,body{
+      width:100%;
+      height:100%;
+      margin:0;
+      overflow:hidden;
+      background:var(--paper);
+    }
+
+    body{
+      min-height:100dvh;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      -webkit-tap-highlight-color:transparent;
+    }
+
+    .invitation{
+      position:relative;
+      height:100dvh;
+      width:min(100vw, calc(100dvh * 853 / 1844));
+      aspect-ratio:853/1844;
+      overflow:hidden;
+      isolation:isolate;
+      background-image:url("imagens/envelope.png");
+      background-position:center;
+      background-size:100% 100%;
+      background-repeat:no-repeat;
+      box-shadow:0 0 35px rgba(80,55,25,.10);
+    }
+
+    .seal-link{
+      position:absolute;
+      z-index:10;
+      left:33.2%;
+      top:52.4%;
+      width:34.0%;
+      height:18.6%;
+      border-radius:50%;
+      overflow:hidden;
+      cursor:pointer;
+      display:block;
+      text-decoration:none;
+      -webkit-tap-highlight-color:transparent;
+    }
+
+    .seal-link:focus-visible{
+      outline:2px solid rgba(174,123,56,.7);
+      outline-offset:4px;
+    }
+
+    .seal-overlay{
+      display:block;
+      width:100%;
+      height:100%;
+      border-radius:50%;
+      background-color:transparent;
+      transition:background-color 0.2s ease, opacity 0.2s ease;
+      pointer-events:none;
+    }
+
+    .seal-link:active .seal-overlay,
+    .seal-link.clicked .seal-overlay{
+      background-color:rgba(180, 50, 50, 0.5);
+      mix-blend-mode:multiply;
+    }
+
+    .seal-arrow{
+      position:absolute;
+      z-index:12;
+      left:61.5%;
+      top:68.0%;
+      width:16%;
+      height:10%;
+      pointer-events:none;
+      transform:rotate(35deg);
+      transform-origin:20% 50%;
+      animation:sealArrow 1.45s ease-in-out infinite;
+    }
+
+    .seal-arrow::before{
+      content:"";
+      position:absolute;
+      left:18%;
+      top:50%;
+      width:75%;
+      height:3px;
+      border-radius:2px;
+      background:rgba(72, 80, 32, .92); /* verde oliva */
+    }
+
+    .seal-arrow::after{
+      content:"";
+      position:absolute;
+      left:7%;
+      top:calc(50% - 7px);
+      width:14px;
+      height:14px;
+      border-left:3px solid rgba(72, 80, 32, .92); /* verde oliva */
+      border-bottom:3px solid rgba(72, 80, 32, .92); /* verde oliva */
+      transform:rotate(45deg);
+    }
+
+    @keyframes sealArrow{
+      0%,100%{transform:rotate(35deg) translate(0,0); opacity:.55;}
+      50%{transform:rotate(35deg) translate(-5px,-5px); opacity:1;}
+    }
+
+    @media (min-width:700px){
+      .invitation{box-shadow:0 0 45px rgba(60,40,20,.16)}
+    }
+
+    @media (max-height:650px) and (orientation:landscape){
+      .invitation{
+        width:calc(100dvh * 853 / 1844);
+        height:100dvh;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="invitation" aria-label="Convite de casamento">
+    <a class="seal-link"
+       id="sealLink"
+       href="https://digitalconvite.github.io/modelo-verde-oliva/convite"
+       target="_self"
+       aria-label="Abrir site do convite"
+       title="Abrir convite">
+      <span class="seal-overlay"></span>
+    </a>
+
+    <span class="seal-arrow" aria-hidden="true"></span>
+  </main>
+
+  <script>
+    const sealLink = document.getElementById('sealLink');
+
+    sealLink.addEventListener('click', function (e) {
+      e.preventDefault();
+      const targetUrl = this.getAttribute('href');
+
+      this.classList.add('clicked');
+
+      setTimeout(() => {
+        window.location.href = targetUrl;
+      }, 300);
+    });
+  </script>
+</body>
+</html>
